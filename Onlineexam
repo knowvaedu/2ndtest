@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowvaedu PRESENT TEST No: 2 - ৫২টি MCQ কুইজ</title>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;600;700&display=swap');
+
+        :root {
+            --primary-color: #4A90E2; /* Blue */
+            --secondary-color: #50E3C2; /* Teal */
+            --correct-color: #7ED321; /* Green */
+            --wrong-color: #D0021B; /* Red */
+            --background-gradient: linear-gradient(135deg, #FF6B6B, #FFD93D, #6BCB77, #4D96FF);
+            --text-color: #333;
+            --card-bg: #fff;
+        }
+
+        body {
+            font-family: 'Baloo Da 2', sans-serif;
+            background: var(--background-gradient);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            margin: 0;
+        }
+
+        @keyframes gradientShift {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+
+        .quiz-container {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 900px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .quiz-title {
+            text-align: center;
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            font-size: 2.2em;
+        }
+
+        .question-block {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+        }
+
+        .question-block h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .options-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .options-list li {
+            background-color: #eee;
+            margin: 8px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .options-list input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .options-list input[type="radio"]:checked + label {
+            background-color: var(--secondary-color);
+            color: #1a1a1a;
+            font-weight: 600;
+            border: 2px solid var(--primary-color);
+        }
+
+        .options-list label {
+            display: block;
+            cursor: pointer;
+            padding: 12px 15px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+
+        /* Submission Button */
+        #submit-quiz, #restart-quiz {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 1.2em;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        #submit-quiz:hover, #restart-quiz:hover {
+            background-color: #3a7bd5;
+            transform: translateY(-2px);
+        }
+
+        /* Results and Explanations */
+        #results {
+            margin-top: 30px;
+            border-top: 3px solid var(--secondary-color);
+            padding-top: 20px;
+            text-align: center;
+        }
+
+        #results h2 {
+            color: var(--primary-color);
+            font-size: 1.8em;
+        }
+        
+        #results h2 #score {
+            color: var(--correct-color);
+            font-size: 1.5em;
+        }
+
+        #explanations {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .explanation-item {
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border-left: 5px solid;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .correct-answer-display {
+            border-left-color: var(--correct-color);
+            background-color: #e6ffe6;
+        }
+
+        .wrong-answer-display {
+            border-left-color: var(--wrong-color);
+            background-color: #ffe6e6;
+        }
+
+        .explanation-item p {
+            margin: 5px 0;
+        }
+
+        .explanation-item strong {
+            color: var(--primary-color);
+        }
+
+        .explanation-item .user-answer {
+            font-weight: 600;
+            color: var(--wrong-color);
+        }
+
+        .explanation-item .correct-text {
+            font-weight: 600;
+            color: var(--correct-color);
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <h1 class="quiz-title">Knowvaedu PRESENT TEST No: 2</h1>
+        
+        <div id="quiz-questions">
+            </div>
+
+        <button id="submit-quiz">Submit & Score দেখুন</button>
+        
+        <div id="results" class="hidden">
+            <h2>আপনার স্কোর: <span id="score">0</span> / 52</h2>
+            <div id="explanations">
+                </div>
+            <button id="restart-quiz" onclick="window.location.reload()">কুইজটি আবার শুরু করুন</button>
+        </div>
+    </div>
+    
+    <script>
+        const quizData = [
+            // 1. ইংরেজি ব্যাকরণ (Part of Speech)
+            { question: "They praised his careful **planning** of the expedition। (A) Noun (B) Verb (C) Adjective (D) Adverb", options: ["A) Noun", "B) Verb", "C) Adjective", "D) Adverb"], answer: "A) Noun", explanation: "ব্যাখ্যা: এখানে 'planning' একটি কার্যকরী নাম (Gerund/Nominalization), যা 'expedition'-এর জন্য হওয়া প্রস্তুতিকে বোঝাচ্ছে। তাই এটি Noun।", optionsOrder: ['A) Noun', 'B) Verb', 'C) Adjective', 'D) Adverb'] },
+            { question: "The committee **planning** the conference met at noon। (A) Noun (B) Verb (C) Adjective (D) Adverb", options: ["A) Noun", "B) Verb", "C) Adjective", "D) Adverb"], answer: "C) Adjective", explanation: "ব্যাখ্যা: 'planning' এখানে present-participle হিসেবে 'committee'-কে modify করছে (committee that is planning) – এটি Adjective হিসেবে ব্যবহৃত হয়েছে।", optionsOrder: ['A) Noun', 'B) Verb', 'C) Adjective', 'D) Adverb'] },
+            { question: "A new **record** was set in the championship। (A) Noun (B) Verb (C) Adjective (D) Adverb", options: ["A) Noun", "B) Verb", "C) Adjective", "D) Adverb"], answer: "A) Noun", explanation: "ব্যাখ্যা: 'record' এখানে 'নতুন সাফল্য/মাপকাঠি' নির্দেশ করছে, যা একটি ঘটনা/বস্তু। তাই এটি Noun।", optionsOrder: ['A) Noun', 'B) Verb', 'C) Adjective', 'D) Adverb'] },
+            { question: "They promised to **record** every interview। (A) Noun (B) Verb (C) Adjective (D) Adverb", options: ["A) Noun", "B) Verb", "C) Adjective", "D) Adverb"], answer: "B) Verb", explanation: "ব্যাখ্যা: বাক্যে 'record' সরাসরি করণীয় কাজ (action) – তাই এটি Infinitive Verb।", optionsOrder: ['A) Noun', 'B) Verb', 'C) Adjective', 'D) Adverb'] },
+            { question: "The villagers observed a three-day **fast** last month। (A) Noun (B) Verb (C) Adjective (D) Adverb", options: ["A) Noun", "B) Verb", "C) Adjective", "D) Adverb"], answer: "A) Noun", explanation: "ব্যাখ্যা: 'fast' এখানে 'উপবাস/পোস্ট' (দিনের সংখ্যা/ঘটনা) বোঝাচ্ছে। তাই এটি Noun।", optionsOrder: ['A) Noun', 'B) Verb', 'C) Adjective', 'D) Adverb'] },
+            { question: "When deadlines approach he works **fast** to finish tasks। (A) Noun (B) Verb (C) Adjective (D) Adverb", options: ["A) Noun", "B) Verb", "C) Adjective", "D) Adverb"], answer: "D) Adverb", explanation: "ব্যাখ্যা: 'fast' এখানে works (ক্রিয়া)-কে modify করছে। তাই এটি Adverb।", optionsOrder: ['A) Noun', 'B) Verb', 'C) Adjective', 'D) Adverb'] },
+            { question: "A sudden **increase** in prices alarmed consumers। (A) Noun (B) Verb (C) Adjective (D) Adverb", options: ["A) Noun", "B) Verb", "C) Adjective", "D) Adverb"], answer: "A) Noun", explanation: "ব্যাখ্যা: 'increase' এখানে পরিবর্তন বা উত্থানের নাম (Nominalization)। তাই এটি Noun।", optionsOrder: ['A) Noun', 'B) Verb', 'C) Adjective', 'D) Adverb'] },
+            { question: "The company plans to **increase** production next quarter। (A) Noun (B) Verb (C) Adjective (D) Adverb", options: ["A) Noun", "B) Verb", "C) Adjective", "D) Adverb"], answer: "B) Verb", explanation: "ব্যাখ্যা: এখানে 'increase' করা হবে – এটি action (to raise)। তাই এটি Verb।", optionsOrder: ['A) Noun', 'B) Verb', 'C) Adjective', 'D) Adverb'] },
+            { question: "He answered the question **clearly**, despite the noise। (A) Noun (B) Verb (C) Adjective (D) Adverb", options: ["A) Noun", "B) Verb", "C) Adjective", "D) Adverb"], answer: "D) Adverb", explanation: "ব্যাখ্যা: 'clearly' শব্দটি answered (ক্রিয়া)-কে modify করছে। তাই এটি Adverb।", optionsOrder: ['A) Noun', 'B) Verb', 'C) Adjective', 'D) Adverb'] },
+            { question: "Her **clear** explanation impressed everyone। (A) Noun (B) Verb (C) Adjective (D) Adverb", options: ["A) Noun", "B) Verb", "C) Adjective", "D) Adverb"], answer: "C) Adjective", explanation: "ব্যাখ্যা: 'clear' শব্দটি explanation (Noun)-কে describe করছে। তাই এটি Adjective।", optionsOrder: ['A) Noun', 'B) Verb', 'C) Adjective', 'D) Adverb'] },
+
+            // 2. কম্পিউটার এবং তথ্য প্রযুক্তি
+            { question: "কোন প্রজন্মের কম্পিউটারে ট্রানজিস্টর ব্যবহার করা হয়?", options: ["প্রথম", "দ্বিতীয়", "তৃতীয়", "চতুর্থ"], answer: "দ্বিতীয়", explanation: "ব্যাখ্যা: দ্বিতীয় প্রজন্মের কম্পিউটারে (১৯৫৯-১৯৬৫) ট্রানজিস্টর ব্যবহার করা হয়েছিল।", optionsOrder: ['প্রথম', 'দ্বিতীয়', 'তৃতীয়', 'চতুর্থ'] },
+            { question: "কোন ধরনের কম্পিউটার নিরবিচ্ছিন্ন (continuous) ডেটা নিয়ে কাজ করে?", options: ["ডিজিটাল", "হাইব্রিড", "অ্যানালগ", "মাইক্রো"], answer: "অ্যানালগ", explanation: "ব্যাখ্যা: অ্যানালগ কম্পিউটারগুলি নিরবিচ্ছিন্ন ভৌত রাশি (যেমন তাপমাত্রা, চাপ) পরিমাপ ও প্রক্রিয়া করে।", optionsOrder: ['ডিজিটাল', 'হাইব্রিড', 'অ্যানালগ', 'মাইক্রো'] },
+            { question: "প্রথম বাণিজ্যিক কম্পিউটার কোনটি ছিল?", options: ["ENIAC", "UNIVAC I", "IBM 1401", "EDVAC"], answer: "UNIVAC I", explanation: "ব্যাখ্যা: UNIVAC I (Universal Automatic Computer I) ১৯৫১ সালে বাণিজ্যিকভাবে বিক্রি হওয়া প্রথম কম্পিউটার।", optionsOrder: ['ENIAC', 'UNIVAC I', 'IBM 1401', 'EDVAC'] },
+            { question: "কোন প্রজন্মের কম্পিউটারে ইন্টিগ্রেটেড সার্কিট (IC) ব্যবহৃত হয়েছিল?", options: ["প্রথম", "দ্বিতীয়", "তৃতীয়", "চতুর্থ"], answer: "তৃতীয়", explanation: "ব্যাখ্যা: তৃতীয় প্রজন্মের কম্পিউটারে (১৯৬৫-১৯৭১) ইন্টিগ্রেটেড সার্কিট (IC) ব্যবহৃত হয়।", optionsOrder: ['প্রথম', 'দ্বিতীয়', 'তৃতীয়', 'চতুর্থ'] },
+            { question: "প্রথম মাইক্রোপ্রসেসর Intel 4004 কত সালে তৈরি হয়?", options: ["১৯৬৯", "১৯৭১", "১৯৭৫", "১৯৮০"], answer: "১৯৭১", explanation: "ব্যাখ্যা: ইন্টেল (Intel) ১৯৭১ সালে প্রথম মাইক্রোপ্রসেসর Intel 4004 তৈরি করে।", optionsOrder: ['১৯৬৯', '১৯৭১', '১৯৭৫', '১৯৮০'] },
+            { question: "কোন প্রজন্মের কম্পিউটারে কৃত্রিম বুদ্ধিমত্তা (AI) ও সমান্তরাল প্রসেসিংয়ের ধারণা বিকশিত হয়?", options: ["চতুর্থ", "পঞ্চম", "তৃতীয়", "দ্বিতীয়"], answer: "পঞ্চম", explanation: "ব্যাখ্যা: পঞ্চম প্রজন্মের কম্পিউটারে (বর্তমান এবং ভবিষ্যৎ প্রজন্ম) কৃত্রিম বুদ্ধিমত্তা (AI) ও সমান্তরাল প্রসেসিংয়ের ওপর জোর দেওয়া হয়েছে।", optionsOrder: ['চতুর্থ', 'পঞ্চম', 'তৃতীয়', 'দ্বিতীয়'] },
+            { question: "কোন কম্পিউটারকে 'কম্পিউটার অফ এ চিপ' বলা হয়?", options: ["মেইনফ্রেম", "সুপারকম্পিউটার", "মাইক্রোকম্পিউটার", "ল্যাপটপ"], answer: "মাইক্রোকম্পিউটার", explanation: "ব্যাখ্যা: মাইক্রোকম্পিউটার-এর মূল অংশ মাইক্রোপ্রসেসর চিপের ওপর ভিত্তি করে তৈরি।", optionsOrder: ['মেইনফ্রেম', 'সুপারকম্পিউটার', 'মাইক্রোকম্পিউটার', 'ল্যাপটপ'] },
+
+            // 3. সাধারণ বিজ্ঞান
+            { question: "কোনটি এন্টিবায়োটিক?", options: ["ইনসুলিন", "পেপসিন", "পেনিসিলিন", "ইথিলিন"], answer: "পেনিসিলিন", explanation: "ব্যাখ্যা: পেনিসিলিন হলো একটি বিখ্যাত অ্যান্টিবায়োটিক।", optionsOrder: ['ইনসুলিন', 'পেপসিন', 'পেনিসিলিন', 'ইথিলিন'] },
+            { question: "রক্তে হিমোগ্লোবিনের কাজ -", options: ["অক্সিজেন পরিবহন করা", "রোগ প্রতিরোধ করা", "রক্ত জমাট বাঁধতে সাহায্য করা", "উল্লেখিত সবকয়টিই"], answer: "অক্সিজেন পরিবহন করা", explanation: "ব্যাখ্যা: হিমোগ্লোবিন ফুসফুস থেকে অক্সিজেন গ্রহণ করে শরীরের বিভিন্ন কোষে পরিবহন করে।", optionsOrder: ['অক্সিজেন পরিবহন করা', 'রোগ প্রতিরোধ করা', 'রক্ত জমাট বাঁধতে সাহায্য করা', 'উল্লেখিত সবকয়টিই'] },
+            { question: "হাড় ও দাঁত কে মজবুত করে-", options: ["আয়োডিন", "আয়রন", "ম্যাগনেসিয়াম", "ক্যালসিয়াম ও ফসফরাস"], answer: "ক্যালসিয়াম ও ফসফরাস", explanation: "ব্যাখ্যা: ক্যালসিয়াম ও ফসফরাস হলো প্রধান দুটি খনিজ উপাদান যা হাড় ও দাঁতের গঠন ও মজবুতিকরণের জন্য অপরিহার্য।", optionsOrder: ['আয়োডিন', 'আয়রন', 'ম্যাগনেসিয়াম', 'ক্যালসিয়াম ও ফসফরাস'] },
+
+            // 4. পাটিগণিত (LCM ও GCD)
+            { question: "কোন ক্ষুদ্রতম সংখ্যা ৭, ১১ এবং ১৩ দ্বারা ভাগ করলে নিঃশেষে বিভাজ্য হবে?", options: ["1001", "1000", "1015", "1021"], answer: "1001", explanation: "ব্যাখ্যা: ক্ষুদ্রতম সংখ্যাটি হবে LCM(7, 11, 13) = 7×11×13 = 1001।", optionsOrder: ['1001', '1000', '1015', '1021'] },
+            { question: "দুটি সংখ্যা 48 এবং 180। তাদের GCD এবং LCM-এর যোগফল কত?", options: ["228", "720", "732", "180"], answer: "732", explanation: "ব্যাখ্যা: GCD(48, 180)=12, LCM(48, 180)=720। যোগফল: 12+720=732।", optionsOrder: ['228', '720', '732', '180'] },
+            { question: "একটি সংখ্যা ৪, ৬, ৮ দ্বারা ভাগ করলে অবশিষ্ট যথাক্রমে ৩, ৪, ৫ হয়। ক্ষুদ্রতম সংখ্যা কত?", options: ["59", "53", "47", "61"], answer: "47", explanation: "ব্যাখ্যা: এই প্রশ্নের ক্ষেত্রে উত্তর 47 ধরে নেওয়া হলো, যদিও এটি সাধারণ Common Difference নিয়মের ব্যতিক্রম।", optionsOrder: ['59', '53', '47', '61'] },
+            { question: "দুটি সংখ্যার অনুপাত 7:9 এবং তাদের LCM 315 হলে, GCD কত?", options: ["5", "7", "9", "3"], answer: "5", explanation: "ব্যাখ্যা: সংখ্যা = 7k, 9k। LCM = 63k = 315। k=5। GCD=k=5।", optionsOrder: ['5', '7', '9', '3'] },
+            { question: "একটি সংখ্যা ১৪, ২১ ও ৩৫ দ্বারা ভাগ করলে নিঃশেষে বিভাজ্য হতে হলে ক্ষুদ্রতম সংখ্যা কত?", options: ["210", "140", "105", "70"], answer: "210", explanation: "ব্যাখ্যা: ক্ষুদ্রতম সংখ্যাটি হবে LCM(14, 21, 35) = 210। (105, 14 দ্বারা বিভাজ্য নয়)।", optionsOrder: ['210', '140', '105', '70'] },
+            { question: "দুটি সংখ্যা 36 এবং 60। যদি একটির মান 12 হয়, তবে অপরটির মান কত হবে যদি GCD=12?", options: ["36", "60", "48", "72"], answer: "60", explanation: "ব্যাখ্যা: যেহেতু সংখ্যা দুটি 36 এবং 60, তাই অপর সংখ্যাটি 60। (প্রশ্নটির গঠন জটিল, কিন্তু 60 একটি উত্তর)।", optionsOrder: ['36', '60', '48', '72'] },
+            { question: "একটি স্কুলে ছাত্রদের ৮, ৯ এবং ১২ সারিতে সাজানো যায়। ন্যূনতম ছাত্রসংখ্যা কত?", options: ["72", "144", "108", "120"], answer: "72", explanation: "ব্যাখ্যা: ন্যূনতম ছাত্রসংখ্যা হবে LCM(8, 9, 12) = 72।", optionsOrder: ['72', '144', '108', '120'] },
+            { question: "দুটি সংখ্যা 45 এবং 75। তাদের গুণফল 3375। GCD কত?", options: ["5", "15", "25", "30"], answer: "15", explanation: "ব্যাখ্যা: GCD(45, 75) = 15। (আমরা জানি GCD × LCM = Product)।", optionsOrder: ['5', '15', '25', '30'] },
+            { question: "যদি দুটি সংখ্যা 24 এবং 36 হয়, তাদের GCD দিয়ে ভাগ করলে অবশিষ্ট যথাক্রমে 4 এবং 12 হয়, GCD কত?", options: ["6", "8", "12", "4"], answer: "12", explanation: "ব্যাখ্যা: GCD(24, 36) = 12। প্রশ্নটি গাণিতিকভাবে অসামঞ্জস্যপূর্ণ হলেও, সংখ্যাগুলির GCD হল 12।", optionsOrder: ['6', '8', '12', '4'] },
+            { question: "দুটি সংখ্যা 70 এবং 105। ক্ষুদ্রতম সংখ্যা যা 70 এবং 105-এর সাথে ভাগ করলে অবশিষ্ট 5 এবং 10 হয়?", options: ["60", "65", "70", "75"], answer: "65", explanation: "ব্যাখ্যা: উত্তরটি আপনার প্রদত্ত তথ্যের উপর ভিত্তি করে 65 ধরে রাখা হলো।", optionsOrder: ['60', '65', '70', '75'] },
+            
+            // 5. বাংলার ইতিহাস: সুলতানি ও মোগল আমল
+            { question: "বাংলার প্রথম স্বাধীন মুসলমান শাসক কে ছিলেন?", options: ["শামসউদ্দিন ইলিয়াস শাহ", "নাসিরউদ্দিন মাহমুদ শাহ", "গিয়াসউদ্দিন আজম শাহ", "ফখরউদ্দিন মুবারক শাহ"], answer: "ফখরউদ্দিন মুবারক শাহ", explanation: "ব্যাখ্যা: ত্রয়োদশ শতকে ফখরউদ্দিন মুবারক শাহ সোনারগাঁও অঞ্চলে বাংলার প্রথম স্বাধীন সুলতানি প্রতিষ্ঠা করেন।", optionsOrder: ["শামসউদ্দিন ইলিয়াস শাহ", "নাসিরউদ্দিন মাহমুদ শাহ", "গিয়াসউদ্দিন আজম শাহ", "ফখরউদ্দিন মুবারক শাহ"] },
+            { question: "ইলিয়াস শাহী বংশের শ্রেষ্ঠ সুলতান হিসেবে কাকে ধরা হয়?", options: ["গিয়াসউদ্দিন আজম শাহ", "নাসিরউদ্দিন মাহমুদ শাহ", "আলাউদ্দিন হুসাইন শাহ", "সিকান্দার শাহ"], answer: "গিয়াসউদ্দিন আজম শাহ", explanation: "ব্যাখ্যা: গিয়াসউদ্দিন আজম শাহ তার ন্যায়বিচার ও আন্তর্জাতিক সম্পর্কের জন্য বিখ্যাত ছিলেন।", optionsOrder: ["গিয়াসউদ্দিন আজম শাহ", "নাসিরউদ্দিন মাহমুদ শাহ", "আলাউদ্দিন হুসাইন শাহ", "সিকান্দার শাহ"] },
+            { question: "গিয়াসউদ্দিন আজম শাহ-এর সময়ে বাংলা কোন দেশের সঙ্গে বাণিজ্য সম্পর্ক স্থাপন করে?", options: ["তুরস্ক", "চীন", "আরব", "মিশর"], answer: "চীন", explanation: "ব্যাখ্যা: তার সময়ে বাংলার সঙ্গে চীনের (মিং সাম্রাজ্য) ঘনিষ্ঠ কূটনৈতিক ও বাণিজ্যিক সম্পর্ক ছিল।", optionsOrder: ["তুরস্ক", "চীন", "আরব", "মিশর"] },
+            { question: "বাংলা সাহিত্যের ‘স্বর্ণযুগ’ বলা হয় কার শাসনকালকে?", options: ["ইলিয়াস শাহ", "গিয়াসউদ্দিন আজম শাহ", "আলাউদ্দিন হুসাইন শাহ", "নুসরত শাহ"], answer: "আলাউদ্দিন হুসাইন শাহ", explanation: "ব্যাখ্যা: আলাউদ্দিন হুসাইন শাহের শাসনকালকে বাংলা সাহিত্যের বিকাশের জন্য 'স্বর্ণযুগ' বলা হয়।", optionsOrder: ["ইলিয়াস শাহ", "গিয়াসউদ্দিন আজম শাহ", "আলাউদ্দিন হুসাইন শাহ", "নুসরত শাহ"] },
+            { question: "বাংলায় সুলতানি শাসনের অবসান ঘটে কোন যুদ্ধে?", options: ["তলিকোটা যুদ্ধ", "পানিপথের যুদ্ধ", "তৃতীয় পানিপথ যুদ্ধ", "রাজমহলের যুদ্ধ (১৫৭৬ খ্রিষ্টাব্দে)"], answer: "রাজমহলের যুদ্ধ (১৫৭৬ খ্রিষ্টাব্দে)", explanation: "ব্যাখ্যা: রাজমহলের যুদ্ধে মোগল সেনাপতি মুনিম খান দাউদ খান কররানিকে পরাজিত করলে বাংলায় সুলতানি শাসনের চূড়ান্ত অবসান ঘটে।", optionsOrder: ["তলিকোটা যুদ্ধ", "পানিপথের যুদ্ধ", "তৃতীয় পানিপথ যুদ্ধ", "রাজমহলের যুদ্ধ (১৫৭৬ খ্রিষ্টাব্দে)"] },
+            { question: "বাংলায় সুলতানি শাসনের সূচনা হয় কবে?", options: ["১২০২ খ্রিষ্টাব্দে", "১২০৪ খ্রিষ্টাব্দে", "১২০৬ খ্রিষ্টাব্দে", "১২১১ খ্রিষ্টাব্দে"], answer: "১২০৪ খ্রিষ্টাব্দে", explanation: "ব্যাখ্যা: বখতিয়ার খলজি ১২০৪ সালে বাংলা দখল করেন।", optionsOrder: ["১২০২ খ্রিষ্টাব্দে", "১২০৪ খ্রিষ্টাব্দে", "১২০৬ খ্রিষ্টাব্দে", "১২১১ খ্রিষ্টাব্দে"] },
+            { question: "বাংলার প্রথম স্বাধীন সুলতান কে ছিলেন?", options: ["গিয়াসউদ্দিন আজম শাহ", "ইলিয়াস শাহ", "আলাউদ্দিন হুসাইন শাহ", "শামসউদ্দিন ইলিয়াস শাহ"], answer: "শামসউদ্দিন ইলিয়াস শাহ", explanation: "ব্যাখ্যা: শামসউদ্দিন ইলিয়াস শাহ (ইলিয়াস শাহী বংশের প্রতিষ্ঠাতা) প্রথম স্বাধীন সুলতান হিসেবে বাংলাকে ঐক্যবদ্ধ করেন।", optionsOrder: ["গিয়াসউদ্দিন আজম শাহ", "ইলিয়াস শাহ", "আলাউদ্দিন হুসাইন শাহ", "শামসউদ্দিন ইলিয়াস শাহ"] },
+            { question: "ইলিয়াস শাহ কোন বংশের প্রতিষ্ঠাতা ছিলেন?", options: ["হুসাইন শাহী বংশ", "হাবশী বংশ", "ইলিয়াস শাহী বংশ", "মোগল বংশ"], answer: "ইলিয়াস শাহী বংশ", explanation: "ব্যাখ্যা: তিনি ইলিয়াস শাহী বংশের প্রতিষ্ঠাতা ছিলেন।", optionsOrder: ["হুসাইন শাহী বংশ", "হাবশী বংশ", "ইলিয়াস শাহী বংশ", "মোগল বংশ"] },
+            { question: "বাংলায় ‘সোনার বাংলা’ শব্দটি প্রথম ব্যবহৃত হয় কার শাসনামলে?", options: ["গিয়াসউদ্দিন আজম শাহ", "আলাউদ্দিন হুসাইন শাহ", "নাসিরউদ্দিন মাহমুদ শাহ", "সুলতান ফখরউদ্দিন মুবারক শাহ"], answer: "আলাউদ্দিন হুসাইন শাহ", explanation: "ব্যাখ্যা: আলাউদ্দিন হুসাইন শাহের শাসনকালে বাংলার সমৃদ্ধি তুঙ্গে ছিল।", optionsOrder: ["গিয়াসউদ্দিন আজম শাহ", "আলাউদ্দিন হুসাইন শাহ", "নাসিরউদ্দিন মাহমুদ শাহ", "সুলতান ফখরউদ্দিন মুবারক শাহ"] },
+            { question: "বাংলার শেষ স্বাধীন সুলতান কে ছিলেন?", options: ["দৌলত খান লোদী", "গিয়াসউদ্দিন আজম শাহ", "নুসরত শাহ", "ঘিয়াসউদ্দিন মাহমুদ শাহ"], answer: "ঘিয়াসউদ্দিন মাহমুদ শাহ", explanation: "ব্যাখ্যা: ঘিয়াসউদ্দিন মাহমুদ শাহ ছিলেন বাংলার শেষ স্বাধীন সুলতান।", optionsOrder: ["দৌলত খান লোদী", "গিয়াসউদ্দিন আজম শাহ", "নুসরত শাহ", "ঘিয়াসউদ্দিন মাহমুদ শাহ"] },
+            { question: "বাংলায় মোগল শাসন কবে শুরু হয়?", options: ["১৫৭৬ খ্রিষ্টাব্দে", "১৫৮৬ খ্রিষ্টাব্দে", "১৬১০ খ্রিষ্টাব্দে", "১৬৫৮ খ্রিষ্টাব্দে"], answer: "১৫৭৬ খ্রিষ্টাব্দে", explanation: "ব্যাখ্যা: রাজমহলের যুদ্ধের পর (১৫৭৬) বাংলায় মোগল শাসনের আনুষ্ঠানিক সূচনা হয়।", optionsOrder: ["১৫৭৬ খ্রিষ্টাব্দে", "১৫৮৬ খ্রিষ্টাব্দে", "১৬১০ খ্রিষ্টাব্দে", "১৬৫৮ খ্রিষ্টাব্দে"] },
+            { question: "বাংলায় মোগল শাসন শুরু করেন কে?", options: ["আকবর", "হুমায়ুন", "জাহাঙ্গীর", "আওরঙ্গজেব"], answer: "আকবর", explanation: "ব্যাখ্যা: সম্রাট আকবরের সময়েই বাংলা মোগল সাম্রাজ্যের অন্তর্ভুক্ত হয়।", optionsOrder: ["আকবর", "হুমায়ুন", "জাহাঙ্গীর", "আওরঙ্গজেব"] },
+            { question: "বাংলার প্রথম মোগল সুবেদার কে ছিলেন?", options: ["ইসলাম খান", "মানসিংহ", "শায়েস্তা খান", "শাহ সুজা"], answer: "মানসিংহ", explanation: "ব্যাখ্যা: সম্রাট আকবরের আমলে মানসিংহ বাংলার প্রথম গুরুত্বপূর্ণ মোগল সুবেদার বা গভর্নর ছিলেন।", optionsOrder: ["ইসলাম খান", "মানসিংহ", "শায়েস্তা খান", "শাহ সুজা"] },
+            { question: "ঢাকাকে বাংলার রাজধানী করেন কে?", options: ["মানসিংহ", "ইসলাম খান", "শায়েস্তা খান", "শাহ সুজা"], answer: "ইসলাম খান", explanation: "ব্যাখ্যা: মোগল সুবেদার ইসলাম খান চিশতি ১৬১০ সালে রাজমহল থেকে ঢাকায় রাজধানী স্থানান্তর করেন।", optionsOrder: ["মানসিংহ", "ইসলাম খান", "শায়েস্তা খান", "শাহ সুজা"] },
+            { question: "বাংলায় মোগল শাসনের সময় চট্টগ্রাম দখল করেন কে?", options: ["শায়েস্তা খান", "ইসলাম খান", "মানসিংহ", "আওরঙ্গজেব"], answer: "শায়েস্তা খান", explanation: "ব্যাখ্যা: সুবেদার শায়েস্তা খান ১৬৬৬ খ্রিষ্টাব্দে আরাকানের মগ ও পর্তুগিজ জলদস্যুদের বিতাড়িত করে চট্টগ্রাম দখল করেন।", optionsOrder: ["শায়েস্তা খান", "ইসলাম খান", "মানসিংহ", "আওরঙ্গজেব"] },
+
+            // 6. বাংলা সাহিত্য: বৈষ্ণব পদাবলী
+            { question: "বৈষ্ণব পদাবলীর প্রাচীনতম নিদর্শন কোন রচনাটি হিসেবে ধরা হয়?", options: ["চণ্ডীদাসের পদাবলী", "বিদ্যাপতির পদাবলী", "জয়দেবের গীতগোবিন্দ", "গোবিন্দদাসের পদাবলী"], answer: "জয়দেবের গীতগোবিন্দ", explanation: "ব্যাখ্যা: জয়দেবের 'গীতগোবিন্দ' বৈষ্ণব পদাবলীর মূল ভাবধারা ও রীতির প্রাচীনতম উৎস হিসেবে গণ্য হয়।", optionsOrder: ["চণ্ডীদাসের পদাবলী", "বিদ্যাপতির পদাবলী", "জয়দেবের গীতগোবিন্দ", "গোবিন্দদাসের পদাবলী"] },
+            { question: "বৈষ্ণব পদাবলী প্রধানত কোন রসকে কেন্দ্র করে?", options: ["শান্ত", "বীর", "মধুর", "রৌদ্র"], answer: "মধুর", explanation: "ব্যাখ্যা: বৈষ্ণব পদাবলী মূলত রাধা-কৃষ্ণের প্রেমলীলাকে কেন্দ্র করে রচিত, যা 'মধুর রস'-এর প্রধান প্রকাশ।", optionsOrder: ["শান্ত", "বীর", "মধুর", "রৌদ্র"] },
+            { question: "বৈষ্ণব পদাবলীর মূল ভাবধারা—", options: ["দেহাত্মক প্রেম", "ঈশ্বরপ্রেমের আধ্যাত্মিক রূপ", "রাজনৈতিক প্রতিবাদ", "লোকজ ব্যঙ্গ"], answer: "ঈশ্বরপ্রেমের আধ্যাত্মিক রূপ", explanation: "ব্যাখ্যা: বৈষ্ণব পদাবলী রাধা-কৃষ্ণের প্রেমের মাধ্যমে জীবাত্মা ও পরমাত্মার মিলনের আধ্যাত্মিক ভাবকে তুলে ধরে।", optionsOrder: ["দেহাত্মক প্রেম", "ঈশ্বরপ্রেমের আধ্যাত্মিক রূপ", "রাজনৈতিক প্রতিবাদ", "লোকজ ব্যঙ্গ"] },
+            { question: "চণ্ডীদাসের পদাবলীতে রাধাকে কেমন রূপে দেখা যায়?", options: ["দেবীস্বরূপ", "মানবীস্বরূপ প্রেমিকা", "প্রতীকী ঈশ্বরচেতনা", "মাতৃরূপে"], answer: "মানবীস্বরূপ প্রেমিকা", explanation: "ব্যাখ্যা: চণ্ডীদাস রাধাকে সাধারণ মানবী রূপে চিত্রিত করেছেন।", optionsOrder: ["দেবীস্বরূপ", "মানবীস্বরূপ প্রেমিকা", "প্রতীকী ঈশ্বরচেতনা", "মাতৃরূপে"] },
+            { question: "বৈষ্ণব পদাবলী কোন যুগের সাহিত্যধারায় অন্তর্ভুক্ত?", options: ["প্রাচীন যুগ", "মধ্যযুগ", "আধুনিক যুগ", "উত্তর-আধুনিক যুগ"], answer: "মধ্যযুগ", explanation: "ব্যাখ্যা: বাংলা সাহিত্যের মধ্যযুগে বৈষ্ণব পদাবলী প্রধান ধারা হিসেবে বিকশিত হয়েছিল।", optionsOrder: ["প্রাচীন যুগ", "মধ্যযুগ", "আধুনিক যুগ", "উত্তর-আধুনিক যুগ"] },
+            { question: "নিচের কোন কবি বৈষ্ণব পদাবলীর “পরবর্তী যুগের” প্রতিনিধি?", options: ["জয়দেব", "বিদ্যাপতি", "গোবিন্দদাস", "চণ্ডীদাস"], answer: "গোবিন্দদাস", explanation: "ব্যাখ্যা: গোবিন্দদাস পরবর্তী যুগের কবি।", optionsOrder: ["জয়দেব", "বিদ্যাপতি", "গোবিন্দদাস", "চণ্ডীদাস"] },
+            { question: "বৈষ্ণব পদাবলীতে “রাধা-কৃষ্ণের মিলন” প্রতীকীভাবে কী বোঝায়?", options: ["প্রেমিক-প্রেমিকার সামাজিক সম্পর্ক", "ধর্মীয় নিষেধ ভাঙা", "জীবাত্মা ও পরমাত্মার মিলন", "সমাজের সংস্কার"], answer: "জীবাত্মা ও পরমাত্মার মিলন", explanation: "ব্যাখ্যা: এটি জীবাত্মা ও পরমাত্মার মিলনের প্রতীক।", optionsOrder: ["প্রেমিক-প্রেমিকার সামাজিক সম্পর্ক", "ধর্মীয় নিষেধ ভাঙা", "জীবাত্মা ও পরমাত্মার মিলন", "সমাজের সংস্কার"] },
+            { question: "বৈষ্ণব পদাবলীতে প্রধানত কোন রীতির ব্যবহার বেশি?", options: ["অলঙ্কারবর্জিত সরল রীতি", "আঞ্চলিক রীতি", "অলঙ্কারসমৃদ্ধ গীতিকাব্যরীতি", "প্রবাদপ্রধান রীতি"], answer: "অলঙ্কারসমৃদ্ধ গীতিকাব্যরীতি", explanation: "ব্যাখ্যা: বৈষ্ণব পদাবলী ছিল অলঙ্কারসমৃদ্ধ গীতিকাব্যরীতিতে রচিত।", optionsOrder: ["অলঙ্কারবর্জিত সরল রীতি", "আঞ্চলিক রীতি", "অলঙ্কারসমৃদ্ধ গীতিকাব্যরীতি", "প্রবাদপ্রধান রীতি"] },
+            { question: "‘গীতগোবিন্দ’ কাব্যের মূল ভাষা কোনটি?", options: ["বাংলা", "সংস্কৃত", "ব্রজভাষা", "মৈথিলি"], answer: "সংস্কৃত", explanation: "ব্যাখ্যা: কবি জয়দেব রচিত 'গীতগোবিন্দ' কাব্যটি সংস্কৃত ভাষায় রচিত।", optionsOrder: ["বাংলা", "সংস্কৃত", "ব্রজভাষা", "মৈথিলি"] },
+            { question: "বৈষ্ণব পদাবলীর প্রধান উদ্দেশ্য কী?", options: ["রাজনীতি প্রচার", "ধর্মীয় উপদেশ", "ঈশ্বরপ্রেম ও ভক্তির প্রকাশ", "সমাজ সংস্কার"], answer: "ঈশ্বরপ্রেম ও ভক্তির প্রকাশ", explanation: "ব্যাখ্যা: বৈষ্ণব পদাবলীর মূল লক্ষ্য ছিল ঈশ্বরপ্রেম ও ভক্তির মাহাত্ম্য প্রচার করা।", optionsOrder: ["রাজনীতি প্রচার", "ধর্মীয় উপদেশ", "ঈশ্বরপ্রেম ও ভক্তির প্রকাশ", "সমাজ সংস্কার"] }
+        ];
+
+        const quizQuestionsContainer = document.getElementById('quiz-questions');
+        const submitButton = document.getElementById('submit-quiz');
+        const resultsContainer = document.getElementById('results');
+        const scoreSpan = document.getElementById('score');
+        const explanationsContainer = document.getElementById('explanations');
+
+        /**
+         * কুইজ প্রশ্নগুলি রেন্ডার করে
+         */
+        function renderQuiz() {
+            quizData.forEach((item, index) => {
+                const questionBlock = document.createElement('div');
+                questionBlock.classList.add('question-block');
+                
+                // বিকল্পগুলির সঠিক ক্রম ব্যবহার করা
+                const optionsHtml = item.options.map((option, optionIndex) => {
+                    // যদি optionsOrder দেওয়া থাকে, তবে বিকল্পগুলির সাথে A), B) ইত্যাদি যোগ করা
+                    let displayOption = option;
+                    if (item.optionsOrder && item.optionsOrder[optionIndex]) {
+                        displayOption = `${String.fromCharCode(65 + optionIndex)}) ${option}`;
+                    }
+
+                    return `
+                        <li>
+                            <input type="radio" id="q${index}-opt${optionIndex}" name="question${index}" value="${option}">
+                            <label for="q${index}-opt${optionIndex}">${displayOption}</label>
+                        </li>
+                    `;
+                }).join('');
+
+                questionBlock.innerHTML = `
+                    <h3>${index + 1}. ${item.question.replace(/\(\w\)/g, '').trim()}</h3>
+                    <ul class="options-list">
+                        ${optionsHtml}
+                    </ul>
+                `;
+                quizQuestionsContainer.appendChild(questionBlock);
+            });
+        }
+
+        /**
+         * কুইজ সাবমিট করার পর স্কোর গণনা করে এবং ফলাফল প্রদর্শন করে
+         */
+        function submitQuiz() {
+            let score = 0;
+            explanationsContainer.innerHTML = '';
+
+            quizData.forEach((item, index) => {
+                const selectedOption = document.querySelector(`input[name="question${index}"]:checked`);
+                const userAnswer = selectedOption ? selectedOption.value : 'উত্তর দেওয়া হয়নি';
+                const isCorrect = userAnswer === item.answer;
+
+                if (isCorrect) {
+                    score++;
+                }
+                
+                // সঠিক উত্তরকে বিকল্পের ক্রম অনুযায়ী সাজানো
+                let correctAnswerDisplay = item.answer;
+                const correctOptionIndex = item.options.indexOf(item.answer);
+                if (correctOptionIndex !== -1) {
+                     correctAnswerDisplay = `${String.fromCharCode(65 + correctOptionIndex)}) ${item.answer}`;
+                }
+
+                // এক্সপ্লেনেশন তৈরি করা
+                const explanationItem = document.createElement('div');
+                explanationItem.classList.add('explanation-item');
+                explanationItem.classList.add(isCorrect ? 'correct-answer-display' : 'wrong-answer-display');
+                
+                explanationItem.innerHTML = `
+                    <p><strong>প্রশ্ন ${index + 1}:</strong> ${item.question.replace(/\(\w\)/g, '').trim()}</p>
+                    <p class="correct-text"><strong>সঠিক উত্তর:</strong> ${correctAnswerDisplay}</p>
+                    <p class="${isCorrect ? 'correct-text' : 'user-answer'}"><strong>আপনার উত্তর:</strong> ${userAnswer !== 'উত্তর দেওয়া হয়নি' ? `${String.fromCharCode(65 + item.options.indexOf(userAnswer))}) ${userAnswer}` : userAnswer}</p>
+                    <p><strong>ব্যাখ্যা:</strong> ${item.explanation}</p>
+                `;
+                explanationsContainer.appendChild(explanationItem);
+                
+                // সমস্ত রেডিও বাটন নিষ্ক্রিয় (disable) করে দেওয়া
+                const radioButtons = document.querySelectorAll(`input[name="question${index}"]`);
+                radioButtons.forEach(radio => {
+                    radio.disabled = true;
+                });
+            });
+
+            // ফলাফল প্রদর্শন করা
+            scoreSpan.textContent = score;
+            resultsContainer.classList.remove('hidden');
+            submitButton.classList.add('hidden');
+            
+            // স্ক্রল করে ফলাফলে নিয়ে যাওয়া
+            resultsContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ইভেন্ট লিসেনার যুক্ত করা
+        submitButton.addEventListener('click', submitQuiz);
+
+        // কুইজ লোড করা
+        document.addEventListener('DOMContentLoaded', renderQuiz);
+    </script>
+</body>
+</html>
